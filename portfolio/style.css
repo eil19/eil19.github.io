@@ -334,6 +334,10 @@ ul li {list-style-type: none;}
 button {cursor: pointer; border: none; background-color: transparent;}
 #btnFS{font-size: 0.9em;}
 
+/* About me Page Layout*/
+#resume_img{transform: scale(0.5);}
+
+
 
 /* Project Detail Page Layout */
 body.projectDetailBody {
@@ -372,10 +376,24 @@ body.projectDetailBody nav {
   margin-bottom: 2rem;
 }
 
-#projectMedia img {
+.imageGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+.imageGrid a, .imageGrid img { margin: 0; }
+.imageGrid img {
   width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
   border-radius: 12px;
-  border: 1px solid rgba(238, 241, 247, 0.12);
+}
+.projectVideo {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: 12px;
   margin: 1.5rem 0;
 }
 

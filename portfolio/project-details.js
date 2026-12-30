@@ -1,99 +1,194 @@
 // Store all project data in one place (keys matches <article id="..."> in index.html)
 const projects = {
   Robot: {
-    tag: "C++ · OpenGL",
-    title: "2D OpenGL Game",
-    summary: "Custom 2D game engine and gameplay systems built from scratch in C++ and OpenGL.",
-    image: "", // Optional: add "images/cpp-preview.png" later
+    tag: "Unity - MagicaVoxel",
+    title: "Robot Slayer",
+    summary: "A 3D isometric adventure where you collect keys to open doors and bullets for special attacks, while fighting past robots to reach freedom.",
+    images: ["images/projects/RS_gameplay.png", "images/projects/RS_gameplay3.png"], // Optional: add "images/cpp-preview.png" later
     features: [
-      "Finite state-machine enemy AI with patrol, chase, and attack states",
-      "Grid-based A* pathfinding for dynamic obstacle avoidance",
-      "Object-pooled projectile system and sprite-sheet directional animation"
+      "Player, enemy, key, bullet and door models made in MagicaVoxel",
+      "Level built with ProBuilder, textured with free ambientCG materials",
+      "Enemy animations and all particle effects made by me",
+      "Two enemy attacks with their own cooldowns and damage, plus exploding boxes",
+      "UI showing health, bullets and keys"
     ],
-    codeUrl: "https://github.com"
+    learned: "Small details matter in animation. An enemy prefab facing the wrong way made its animations play in the wrong direction, so I redid them and now check rotations carefully."
   },
-  cgm: {
-    tag: "Computer Graphics",
-    title: "CGM Rendering Project",
-    summary: "Real-time graphics pipeline implementation exploring shaders, lighting, and transformations.",
-    image: "",
+  Cats: {
+    tag: "Unity - 3D adventure",
+    title: "Cats",
+    summary: "It is the dead of night, and you are an alley cat called to a fight by your greatest enemy. Can you survive him and his friends?",
+    images: ["images/projects/Cats_gameplay.png", "images/projects/Cats_UI.png"],
     features: [
-      "Custom vertex and fragment shaders",
-      "Phong lighting with diffuse and specular reflection",
-      "Interactive camera controls"
+       "Keyboard-controlled 3D adventure",
+      "Cat characters built as prefabs from simple Unity shapes",
+      "Main menu with a 3D character model and Play and Exit buttons",
+      "Character screen with health, coins and upgradable stats",
+      "SFX and sounds from ThinkCode"
     ],
-    codeUrl: "#"
+    learned: "I can make simple 3D models directly in Unity, without external software."
   },
-  "2dg": {
-    tag: "2D Game Development",
-    title: "2D Action Platformer",
-    summary: "Fast-paced 2D game focusing on responsive player physics and level design.",
-    image: "",
+  Zoo: {
+    tag: "Board game design",
+    title: "Zoo Parkitech",
+    summary: "A multiplayer card-collecting board game. Be the first to complete three animal sets while your opponent tries to stop you.",
+    images: ["images/projects/Zoo.jpeg", "images/projects/Zoo2.jpeg"],
     features: [
-      "Custom collision detection and coyote-time jump mechanics",
-      "Modular enemy behaviors and hazard systems"
+      "Card designs made in PowerPoint",
+      "Illustrated rulebook showing how to set up the game",
+      "Number of animal cards increased after playtesting showed winning was too easy"
     ],
-    codeUrl: "#"
+    learned: "To always test a game before finalising it. Without playtesting, this game would have been too easy and boring."
   },
-  "3dg": {
-    tag: "Unity · C#",
-    title: "3D Game Prototype",
-    summary: "3D gameplay prototype built in Unity featuring custom character controllers and physics interactions.",
-    image: "",
+  VR: {
+    tag: "Unity - VR - Blender",
+    title: "VR Space Game",
+    summary: "An endless VR shooter where you fly and attack using a controller.",
+    images: ["images/projects/VR_gameplay.png", "images/projects/VR1.png", "images/projects/VR2.png"],
     features: [
-      "Third-person camera and movement controller",
-      "Interactive environment puzzles and state triggers"
+       "Player and enemy aircraft modelled in Blender",
+      "Health and stats display, with a joystick-controlled upgrade shop",
+      "Upgrade costs that rise with each purchase",
+      "Projectile damage, particle effects and sound",
+      "Tested on an Android phone with a VR headset and Bluetooth controller"
     ],
-    codeUrl: "#"
+    learned: "This was my first time using Blender. Tutorials, trial and error and my trainer's guidance got me to two finished aircraft."
   },
-  mltgp: {
-    tag: "Multiplayer · Networking",
-    title: "Multiplayer Game Project",
-    summary: "Networked multiplayer prototype synchronizing player states and actions across clients.",
-    image: "",
+  Shaders: {
+    tag: "Unity 6 - URP - HLSL",
+    tag: "School Project",
+    title: "Shader Scene",
+    summary: "A Sherlock Holmes-inspired flat and a London street at night, brought to life with custom shaders",
+    images: "",
     features: [
-      "Client-server architecture with state synchronization",
-      "Low-latency input handling"
+      "Multi-light shader supporting up to 8 lights",
+      "Shadow mapping built on a course practical, extended to spot lights",
+      "Noise-based fire, light shafts and flickering lamps",
+      "Wet road with puddles, ripples and reflections, plus procedural lit windows",
+      "Interactive TV and lamps"
     ],
-    codeUrl: "#"
+  },
+   Hackathon: {
+    tag: "Varwin - VR - Group of 3",
+    title: "VR Hackathon",
+    summary: "A 3D VR tour of Singapore's NEWater facility, made for the Russia-Singapore Varwin VR Hackathon 2021.",
+    video: "https://www.youtube.com/embed/Ykt69KHt82I",
+    features: [
+      "Researched the facility as a team",
+      "Brainstormed how to move between stations, settling on button-press teleporting",
+      "I recorded the voice-over for the submitted gameplay video"
+    ]
+  },
+  Unreal: {
+    tag: "Unreal Engine - Blueprints",
+    title: "Unreal Mini Project",
+    summary: "My first Unreal project: a 2D platformer made by following a tutorial, as an introduction to Blueprints.",
+    features: [
+      "Levels built with tilemaps",
+      "Free art and animations, including the Oak Woods pack by brullov",
+      "Fixed a jump animation that switched back to idle almost instantly"
+    ],
+    learned: "The script checked velocity right after the jump, while it was still zero. Adjusting the delay timings through trial and error fixed it."
+  },
+  Wiu: { 
+    tag: "[Tools]", 
+    title: "Area567", 
+    summary: "What is the game, and what did you make?", 
+    features: [
+      "[Feature]"
+    ],
+    learned: ""
+  },
+  mltgp: { 
+    tag: "[Tools]", 
+    title: "Server Client", 
+    summary: "[What does it do, and what did you make?]", 
+    features: [
+      "[Feature]"
+    ] 
+  },
+  "3dg": { 
+    tag: "[Tools]", 
+    title: "3D Shooter Scene", 
+    summary: "[What is in the scene, and what did you make?]", 
+    features: [
+      "[Feature]"
+    ] 
+  },
+  cgm: { 
+    tag: "[Tools]", 
+    title: "3D OpenGL Model", 
+    summary: "[What did you model, and what did you make?]", 
+    features: [
+      "[Feature]"
+    ] 
   }
 };
 
-// 2. Read "?project=..." from the current URL
+// Read "?project=..." from the current URL
 const params = new URLSearchParams(window.location.search);
 const projectId = params.get("project");
-const data = projects[projectId];
+const data = projects[new URLSearchParams(window.location.search).get("project")];
+const byId = id => document.getElementById(id);
 
-// 3. Populate the page or show a fallback message if the ID doesn't exist
+// Populate the page or show a fallback message if the ID doesn't exist
 if (data) {
   document.title = `${data.title} | Eileen Khoo`;
   document.getElementById("projectTag").textContent = data.tag;
   document.getElementById("projectTitle").textContent = data.title;
   document.getElementById("projectSummary").textContent = data.summary;
 
-  // Render optional screenshot if provided
-  if (data.image) {
-    const img = document.createElement("img");
-    img.src = data.image;
-    img.alt = `${data.title} screenshot`;
-    document.getElementById("projectMedia").appendChild(img);
+  // Render screenshot n videos
+  const media = byId("projectMedia");
+
+  if (data.video) {
+    const isYouTube = data.video.includes("youtube.com/embed/");
+    const video = document.createElement(isYouTube ? "iframe" : "video");
+    video.src = data.video;
+    video.className = "projectVideo";
+    if (isYouTube) {
+      video.title = `${data.title} video`;
+      video.allowFullscreen = true;
+    } else {
+      video.controls = true;
+    }
+    media.appendChild(video);
+  }
+
+  if (data.images && data.images.length) {
+    const grid = document.createElement("div");
+    grid.className = "imageGrid";
+    data.images.forEach((src, i) => {
+      const link = document.createElement("a"); // click to open full size
+      link.href = src;
+      link.target = "_blank";
+      const img = document.createElement("img");
+      img.src = src;
+      img.alt = `${data.title} screenshot ${i + 1}`;
+      link.appendChild(img);
+      grid.appendChild(link);
+    });
+    media.appendChild(grid);
   }
 
   // Render bullet points
-  const featuresList = document.getElementById("projectFeatures");
   data.features.forEach(item => {
     const li = document.createElement("li");
     li.textContent = item;
-    featuresList.appendChild(li);
+    byId("projectFeatures").appendChild(li);
   });
 
-  // Set GitHub / code link
-  const codeLink = document.getElementById("codeLink");
-  if (data.codeUrl && data.codeUrl !== "#") {
-    codeLink.href = data.codeUrl;
-  } else {
-    codeLink.style.display = "none"; // Hide button if no link is added yet
+  if (data.learned) {
+    const heading = document.createElement("h2");
+    heading.textContent = "What I Learned";
+    const text = document.createElement("p");
+    text.textContent = data.learned;
+    byId("projectFeatures").after(heading, text);
   }
+
+  if (data.codeUrl) byId("codeLink").href = data.codeUrl;
+  else byId("codeLink").style.display = "none";
+
 } else {
   document.getElementById("projectTag").textContent = "404";
   document.getElementById("projectTitle").textContent = "Project not found";

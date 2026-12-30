@@ -550,3 +550,21 @@ const watcher = new IntersectionObserver(
   { threshold: 0.55 });
 document.querySelectorAll('#page1 > header, #page1 > a.projectLink, #page1 > article').forEach(el => watcher.observe(el));
 
+// REMEMBER SCROLL POSITION
+// Save the position when a project card is clicked
+document.querySelectorAll('#page1 .projectLink').forEach(link => {
+  link.addEventListener('click', () => {
+    sessionStorage.setItem('worksScroll', window.scrollY);
+  });
+});
+
+// Stop the browser doing its own scroll restoring
+history.scrollRestoration = 'manual';
+
+// Restore it once the page has finished loading
+window.addEventListener('load', () => {
+  const saved = sessionStorage.getItem('worksScroll');
+  if (saved === null) return;
+  window.scrollTo({ top: Number(saved), behavior: 'instant' });
+  sessionStorage.removeItem('worksScroll'); // use it only once
+});

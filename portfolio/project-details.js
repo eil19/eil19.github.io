@@ -4,7 +4,8 @@ const projects = {
     tag: "Unity - MagicaVoxel",
     title: "Robot Slayer",
     summary: "A 3D isometric adventure where you collect keys to open doors and bullets for special attacks, while fighting past robots to reach freedom.",
-    images: ["images/projects/RS_gameplay.png", "images/projects/RS_gameplay3.png"], // Optional: add "images/cpp-preview.png" later
+    images: ["images/projects/RS_gameplay.png", "images/projects/RS_gameplay3.png"], 
+    video: "https://www.youtube.com/embed/n3QxYW0EE6Q?si=zPiFb7i79PfqNIeo",
     features: [
       "Player, enemy, key, bullet and door models made in MagicaVoxel",
       "Level built with ProBuilder, textured with free ambientCG materials",
@@ -83,6 +84,8 @@ const projects = {
     tag: "Unreal Engine - Blueprints",
     title: "Unreal Mini Project",
     summary: "My first Unreal project: a 2D platformer made by following a tutorial, as an introduction to Blueprints.",
+    images: ["images/projects/Unreal_ss.png"],
+    video:"https://www.youtube.com/embed/tLN2ZGuCWbc",
     features: [
       "Levels built with tilemaps",
       "Free art and animations, including the Oak Woods pack by brullov",
@@ -93,9 +96,13 @@ const projects = {
   Wiu: { 
     tag: "[Tools]", 
     title: "Area567", 
-    summary: "What is the game, and what did you make?", 
+    summary: "", 
     features: [
-      "[Feature]"
+      "Two-stage flow: identify with potions, then tame with essences",
+      "Alien behaviour built on a ScriptableObject-based state machine",
+      "Control panel interactions with Cinemachine camera sequences",
+      "A guessing UI for identifying each alien",
+      "Tamed aliens that follow and attack"
     ],
     learned: ""
   },
@@ -110,18 +117,28 @@ const projects = {
   "3dg": { 
     tag: "[Tools]", 
     title: "3D Shooter Scene", 
-    summary: "[What is in the scene, and what did you make?]", 
+    summary: "a first-person shooter sandbox built around weapon feel and a timed target challenge. You move through a prototype test level with sprint, double jump, dash and crouch, and you carry a mix of weapons: a pistol, a machine gun, an AK-style rifle that fires physical projectile bullets, a combat knife (melee combos and throwable) and flash grenades.", 
     features: [
-      "[Feature]"
-    ] 
+      "First-person controller with sprint, double jump, dash and crouch",
+      "Layered camera effects (head bob, recoil, screen shake, FOV changes) combined into one camera pose each frame",
+      "Five weapon types built on one abstract Weapon class: hitscan guns, a projectile rifle, a melee knife and a flash grenade",
+      "Pick up, drop and switch weapons, with grenades and knives stacking and removing themselves when used up",
+      "Gun Animations in code: Keyframe reload animations with a different sequence for the pistol and the rifle",
+      "A physical rifle bullet that flies, drops, sticks into surfaces and returns to an object pool",
+      "A throwable knife that flies tip-first and embeds in targets",
+      "A flash grenade with line-of-sight checks, plus exploding barrels with distance falloff damage",
+      "Ring-based scoring that works from every damage source"
+    ],
+    learned: "Sweeping a raycast along a projectile's path is more reliable than physics colliders for fast objects. Putting configuration in ScriptableObjects, and keeping runtime state like ammo on the instance, avoided duplicated code and a bug where I accidentally changed an asset at runtime."
   },
   cgm: { 
     tag: "[Tools]", 
     title: "3D OpenGL Model", 
     summary: "[What did you model, and what did you make?]", 
     features: [
-      "[Feature]"
-    ] 
+     
+    ],
+    learned: ""
   }
 };
 

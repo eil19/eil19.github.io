@@ -1,16 +1,20 @@
-:root{--bg:#1d2433;--panel:#141a26;--text:#eef1f7;--accent:#ffc857}
+:root{--bg:#47182f;--panel:#c4e6c9;--text:#eacf9b;--accent:#ffc857}
 *{box-sizing:border-box;margin: 1%}
+@font-face{font-family: 'playfair'; src: url(fonts/Playfair_Display/PlayfairDisplay-Regular.woff)}
+@font-face{font-family: 'estoria'; src: url(fonts/esthoria-demo/EsthoriaDemo-24Point.otf)}
+
 html{scroll-behavior:smooth}
 
 body{
-  background-color: #344e41;
-  color: #71444c;
+  background-color: var(--bg);
+  color: var(--text);
   display: grid;
   grid-template-columns: 1fr 10fr;
   grid-template-rows: 1fr 1fr; 
   grid-gap: 10px;
   justify-content: center;
-  font:1.1rem/1.6 "Atkinson Hyperlegible",sans-serif
+  font:1.1rem/1.6;
+  font-family: 'playfair', 'Times New Roman', Times, serif;
 }
 
 #view{
@@ -35,10 +39,10 @@ a.projectLink {
   display: block;
 }
 
-h1,h2,#stage{font-family:"Chakra Petch",sans-serif;line-height:1.15}
+h2,#stage{font-family:'playfair',sans-serif;line-height:1.15}
 h1{font-size:clamp(2.6rem,7vw,5rem)}
 h2{font-size:2.2rem}
-header{padding-top: 0; color: #743235;}
+header{padding-top: 0; color: #eacf9b; font-family: 'estoria', 'Times New Roman', Times, serif ;}
 main {position:relative; grid-column:2; padding-left: 0;}
 
 section{
@@ -89,7 +93,7 @@ section.page {
 
 /* Subtle glass card for project descriptions */
 #page1 article {
-  background: rgba(20, 26, 38, 0.55);
+  background: #682a2e;
   backdrop-filter: blur(8px);
   border: 1px solid rgba(238, 241, 247, 0.08);
   border-radius: 12px;
@@ -123,7 +127,7 @@ article{
   color: var(--accent);
   padding: 0.4rem 1rem;
   border-radius: 999px;
-  font-family: "Chakra Petch", sans-serif;
+  font-family: 'playfair', 'Times New Roman', Times, serif;
   font-size: 0.95rem;
   letter-spacing: 0.04em;
 }

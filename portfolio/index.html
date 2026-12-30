@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Eileen Khoo | Games technology portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Atkinson+Hyperlegible&display=swap" rel="stylesheet">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <!-- <link rel="icon" type="image/x-icon" href="images/favicon.ico"> -->
+    <script src="main.js" defer></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body id="top">
+    
+    <nav> <!-- nav bar -->
+        <button id="hamIcon">Open Nav</button>
+        <ul id="navbar">
+            <li><button id="page1btn" class="pagebutton">Works</button></li>
+            <li><button id="page2btn" class="pagebutton">About Me</button></li>
+            <li><button id="page3btn" class="pagebutton">Achievements</button></li>
+        </ul>
+    </nav>  
+
+    <main id="pagecontainer">
+        <section class="page" id="page1">
+
+            <header class="projectHeader">
+                <h1>Welcome to my portfolio!</h1>
+                <h2> Scroll to render the apple, click to view each project.</h2>
+                <br>
+            </header>
+
+            <a href="projects.html?project=Robot" class="projectLink">
+                <article id="Robot">
+                    <h2>Robot Slayer</h2>
+                    <p>C++ game with state-machine enemy AI, A* pathfinding, projectiles and directional animation.</p>
+                </article>
+            </a>
+
+            <article id="Cats">
+                <h2>Cats</h2>
+                <p>C++ game with state-machine enemy AI, A* pathfinding, projectiles and directional animation.</p>
+            </article>
+
+            <article id="Zoo">
+                <h2>Zoo Parkitech</h2>
+                <p>C++ game with state-machine enemy AI, A* pathfinding, projectiles and directional animation.</p>
+                <a href="#">View code</a>
+            </article>
+
+            <article id="VR">
+                <h2>VR Space Game</h2>
+                <p>C++ game with state-machine enemy AI, A* pathfinding, projectiles and directional animation.</p>
+                <a href="#">View code</a>
+            </article>
+
+            <article id="Shaders">
+                <h2>Shader Scene</h2>
+                <p>C++ game with state-machine enemy AI, A* pathfinding, projectiles and directional animation.</p>
+                <a href="#">View code</a>
+            </article>
+
+            <header>
+                <h2>Featured</h2>
+            </header>
+
+             <article id="Hackathon">
+                <h2>VR Hackathon</h2>
+                <p>C++ game with state-machine enemy AI, A* pathfinding, projectiles and directional animation.</p>
+                <a href="#">View code</a>
+            </article>
+
+             <article id="wiu">
+                <h2>Area567</h2>
+                <p>C++ game with state-machine enemy AI, A* pathfinding, projectiles and directional animation.</p>
+                <a href="#">View code</a>
+            </article>
+
+            <header>
+                <h2>More projects</h2>
+            </header>
+
+            <article id="mltgp">
+                <h2>Server Client </h2>
+                <p>C++ game with state-machine enemy AI, A* pathfinding, projectiles and directional animation.</p>
+                <a href="#">View code</a>
+            </article>
+
+            <article id="3dg">
+                <h2>3D shooter scene</h2>
+                <p>C++ game with state-machine enemy AI, A* pathfinding, projectiles and directional animation.</p>
+                <a href="#">View code</a>
+            </article>
+
+            <article id="cgm">
+                <h2>3D OpenGL model</h2>
+                <p>C++ game with state-machine enemy AI, A* pathfinding, projectiles and directional animation.</p>
+                <a href="#">View code</a>
+            </article>
+            
+            <article id="Unreal">
+                <h2>Unreal mini project</h2>
+                <p>C++ game with state-machine enemy AI, A* pathfinding, projectiles and directional animation.</p>
+                <a href="#">View code</a>
+            </article>
+        </section>
+       
+        <section class="page" id="page2">
+            <h1>Hi, I’m Eileen Khoo.</h1>
+            <p>I'm a Game & Design Technology student studying in Nanyang Poly.</p>
+        </section>
+
+        <section class="page" id="page3">
+            <h1>Here are all my current Achievements: </h1>
+            <p>School awards</p>
+        </section>
+
+       
+
+    </main>
+
+    <footer>
+        <img src="images/insta.jpg" alt="instagram icon" usemap="#insta" width="60">
+        <map name="insta">
+            <area shape="rect" coords="0,1,225,221" alt="insta icon" target="_blank"
+            href="https://www.instagram.com/eillie_k.cds/">
+        </map> <br>
+        <a href="#top"><span class="jump">jump to top</span></a>
+        <p class="footer">Created by: Eileen Khoo, 邱文英.</p>    
+    </footer>
+
+    <canvas id="view" aria-hidden="true"></canvas>
+    <p id="stage" aria-hidden="true">Vertices</p>
+</body>
+
+</html>

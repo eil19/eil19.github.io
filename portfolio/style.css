@@ -1,0 +1,253 @@
+:root{--bg:#1d2433;--panel:#141a26;--text:#eef1f7;--accent:#ffc857}
+*{box-sizing:border-box;margin: 1%}
+html{scroll-behavior:smooth}
+
+body{
+  background-color: #344e41;
+  color: #71444c;
+  display: grid;
+  grid-template-columns: 1fr 10fr;
+  grid-template-rows: 1fr 1fr; 
+  grid-gap: 10px;
+  justify-content: center;
+  font:1.1rem/1.6 "Atkinson Hyperlegible",sans-serif
+}
+
+#view{
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  pointer-events: none; /* lets all clicks past thru the 3d apple */
+}
+
+nav, #hamIcon {
+  z-index: 1000; /* Keeps menu and hamburger button above everything */
+}
+
+a{color:var(--accent)}
+a:focus-visible{outline:2px solid var(--text);outline-offset:3px}
+
+/* Keep wrapped links from turning yellow or underlined */
+a.projectLink {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+
+h1,h2,#stage{font-family:"Chakra Petch",sans-serif;line-height:1.15}
+h1{font-size:clamp(2.6rem,7vw,5rem)}
+h2{font-size:2.2rem}
+header{padding-top: 0; color: #743235;}
+main {position:relative; grid-column:2; padding-left: 0;}
+
+section{
+  min-height:100vh;
+  display:flex;flex-direction:column;
+  justify-content:center;align-items:flex-start;
+  gap:1rem;
+  padding:2vw;
+  padding-top: 0;
+}
+
+/* Make the page container flow vertically without forcing center alignment */
+section.page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 2vw;
+  padding-top: 0;
+}
+
+#page1 > article {
+  cursor: pointer; /* Shows a hand icon when hovering over a project card */
+}
+
+/* Give the header and each project article its own full-screen scroll space */
+#page1 > header,
+#page1 > article,
+#page1 > a.projectLink {
+  min-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  max-width: 24rem;
+  margin: 0;
+  opacity: 0;
+  transform: translateX(-3rem);
+  transition: opacity 0.6s, transform 0.6s;
+}
+
+/* Fade in when scrolled into view */
+#page1 > header.seen,
+#page1 > article.seen, 
+#page1 > a.projectLink.seen {
+  opacity: 1;
+  transform: none;
+}
+
+/* Subtle glass card for project descriptions */
+#page1 article {
+  background: rgba(20, 26, 38, 0.55);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(238, 241, 247, 0.08);
+  border-radius: 12px;
+  padding: 1.75rem;
+  min-height: auto;        /* Lets the card hug its content */
+  margin: 35vh 0;          /* Keeps one-at-a-time scroll spacing */
+  cursor: pointer;
+}
+
+/* Keep page 2 and page 3 visible immediately when their tab is clicked */
+#page2, #page3 {
+  justify-content: center;
+}
+
+article{
+  max-width:24rem;
+  margin: 2%;
+}
+
+/* Pill badge styling for the bottom-right stage label */
+#stage {
+  position: fixed;
+  right: 2.5rem;
+  bottom: 2rem;
+  z-index: 1000;
+  margin: 0;
+  
+  /* Pill badge styling */
+  background: rgba(20, 26, 38, 0.75);
+  border: 1px solid rgba(255, 200, 87, 0.35);
+  color: var(--accent);
+  padding: 0.4rem 1rem;
+  border-radius: 999px;
+  font-family: "Chakra Petch", sans-serif;
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  section>*{transition:none;transform:none}
+}
+
+/* nav bar */
+#hamIcon{
+  display:none;
+  cursor: pointer;
+} 
+
+#navbar.menuShow {
+  display: flex; 
+}
+
+nav{
+  margin: 2%;  margin-left: 0;  margin-top: 0; 
+  height:auto; 
+  width: fit-content; 
+  position: fixed; 
+  grid-column: 1/2; 
+  justify-content: start;
+}
+
+nav ul {display: flex; flex-direction: column; padding-left: 0;}
+
+nav ul li{
+  width: auto;
+  justify-self: start;
+}
+
+nav button{
+  transform: scale(1.2);
+  font-size: 18px;
+  font-weight: bold;
+  width: 100%;          
+  text-align: left;  
+  padding: 5px;
+  color: #eef1f7;
+}
+
+nav button:hover,
+nav button.active {
+  color: var(--text);
+  border-left-color: var(--accent);
+}
+
+
+ul li {list-style-type: none;}
+
+button {cursor: pointer; border: none; background-color: transparent;}
+#btnFS{font-size: 0.9em;}
+
+
+/* Project Detail Page Layout */
+body.projectDetailBody {
+  display: block;
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: 4rem 2rem;
+}
+
+body.projectDetailBody nav {
+  position: static;
+  margin-bottom: 2.5rem;
+}
+
+.backLink {
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 1rem;
+}
+
+#projectDetail .badge {
+  display: inline-block;
+  background: rgba(255, 200, 87, 0.15);
+  border: 1px solid rgba(255, 200, 87, 0.4);
+  color: var(--accent);
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  margin-bottom: 1rem;
+}
+
+#projectDetail .lead {
+  font-size: 1.25rem;
+  color: rgba(238, 241, 247, 0.85);
+  margin-bottom: 2rem;
+}
+
+#projectMedia img {
+  width: 100%;
+  border-radius: 12px;
+  border: 1px solid rgba(238, 241, 247, 0.12);
+  margin: 1.5rem 0;
+}
+
+#projectFeatures {
+  padding-left: 1.25rem;
+  margin: 1rem 0 2.5rem;
+}
+
+#projectFeatures li {
+  list-style-type: disc;
+  margin-bottom: 0.6rem;
+}
+
+.projectLinks a {
+  display: inline-block;
+  background: var(--accent);
+  color: var(--panel);
+  font-weight: bold;
+  text-decoration: none;
+  padding: 0.7rem 1.4rem;
+  border-radius: 8px;
+}
+
+/*RWD*/
+@media(max-width:700px){
+  section{justify-content:flex-end;padding-bottom:6rem}
+  section>*{text-shadow:0 0 8px var(--bg),0 0 8px var(--bg)}
+  #hamIcon{display:block;}
+}

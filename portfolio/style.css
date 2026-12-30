@@ -10,10 +10,11 @@ body{
   color: var(--text);
   display: grid;
   grid-template-columns: 1fr 10fr;
-  grid-template-rows: 1fr 1fr; 
+  grid-template-rows: 1fr auto; 
   grid-gap: 10px;
   justify-content: center;
-  font:1.1rem/1.6;
+  font-size: 1.1rem;
+  line-height: 1.6;
   font-family: 'playfair', 'Times New Roman', Times, serif;
 }
 
@@ -30,16 +31,15 @@ nav, #hamIcon {
 }
 
 a{color:var(--accent)}
-a:focus-visible{outline:2px solid var(--text);outline-offset:3px}
+a:focus-visible{outline:2px solid var(--text);outline-offset:3px;}
 
 /* Keep wrapped links from turning yellow or underlined */
 a.projectLink {
   text-decoration: none;
   color: inherit;
-  display: block;
 }
 
-h2,#stage{font-family:'playfair',sans-serif;line-height:1.15}
+h2,h3,p,#stage{font-family:'playfair',sans-serif;line-height:1.15}
 h1{font-size:clamp(2.6rem,7vw,5rem)}
 h2{font-size:2.2rem}
 header{padding-top: 0; color: #eacf9b; font-family: 'estoria', 'Times New Roman', Times, serif ;}
@@ -61,11 +61,141 @@ section.page {
   flex-direction: column;
   align-items: flex-start;
   padding: 2vw;
+  padding-left: 5vw;
   padding-top: 0;
 }
 
-#page1 > article {
+/* Top Scroll Progress Bar */
+#scrollProgress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 4px;
+  width: 0%;
+  background: var(--accent);
+  z-index: 2000;
+  margin: 0;
+  transition: width 0.1s ease-out;
+}
+
+/* Bouncing Downward Arrow Prompt */
+.scrollArrow {
+  display: inline-block;
+  margin-top: 1.25rem;
+  font-size: 1.75rem;
+  color: var(--accent);
+  animation: bounceDown 1.6s infinite ease-in-out;
+}
+
+@keyframes bounceDown {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(8px); }
+}
+
+/* Vertical Timeline Container (pinned on the left below your main nav) */
+#timelineNav {
+  position: fixed;
+  left: 2.2rem;
+  top: 55%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: stretch;
+  gap: 1.2rem;
+  z-index: 1000;
+  margin: 0;
+}
+
+/* Vertical Track Line */
+.timelineTrack {
+  position: relative;
+  width: 4px;
+  background: rgba(234, 207, 155, 0.2);
+  border-radius: 999px;
+  margin: 0.6rem 0;
+}
+
+/* Colored Progress Fill (top down to current position) */
+#timelineFill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 0%;
+  background: var(--accent);
+  border-radius: 999px;
+  margin: 0;
+}
+
+/* Sliding Pill Thumb (matches the white pill badge in your reference) */
+#timelineThumb {
+  position: absolute;
+  top: 0%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 28px;
+  height: 16px;
+  background: var(--text);
+  border: 3px solid var(--bg);
+  border-radius: 999px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+  margin: 0;
+  transition: top 0.12s ease-out;
+}
+
+/* Project / Section Labels beside the track */
+#timelineList {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.65rem;
+  padding: 0;
+  margin: 0;
+}
+
+#timelineList li {
+  margin: 0;
+}
+
+#timelineList button {
+  font-family: 'playfair', 'Times New Roman', Times, serif;
+  font-size: 0.85rem;
+  font-weight: bold;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(234, 207, 155, 0.38); /* Dimmed when inactive */
+  padding: 0.2rem 0;
+  text-align: left;
+  transition: color 0.25s, transform 0.25s;
+}
+
+#timelineList button:hover,
+#timelineList button.active {
+  color: var(--text); /* Bright cream/white when active */
+  transform: translateX(3px);
+}
+
+/* Hide vertical timeline on small mobile screens so it doesn't overlap cards */
+@media (max-width: 700px) {
+  #timelineNav {
+    display: none !important;
+  }
+}
+
+/* Keep sub-headers ("Featured", "More Projects") compact right above their project card */
+#page1 > header.sectionDivider {
+  min-height: auto;
+  margin-top: 20vh;
+  margin-bottom: -15vh; /* Pulls the first project card underneath closer to the header */
+  padding-bottom: 0;
+}
+
+#page1 article {
   cursor: pointer; /* Shows a hand icon when hovering over a project card */
+}
+
+/* Trim bottom padding on #page1 so scrolling stops cleanly on the final card */
+#page1 {
+  padding-bottom: 5vh;
 }
 
 /* Give the header and each project article its own full-screen scroll space */
@@ -76,7 +206,8 @@ section.page {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  max-width: 24rem;
+  max-width: 50rem;
+  width: 100%;
   margin: 0;
   opacity: 0;
   transform: translateX(-3rem);
@@ -99,8 +230,15 @@ section.page {
   border-radius: 12px;
   padding: 1.75rem;
   min-height: auto;        /* Lets the card hug its content */
-  margin: 35vh 0;          /* Keeps one-at-a-time scroll spacing */
+  margin: 0;          /* Keeps one-at-a-time scroll spacing */
   cursor: pointer;
+}
+
+/* Trim the bottom half of the final scroll slot so there's no empty gap after the last project */
+#page1 > :last-child {
+  min-height: 55vh;
+  justify-content: flex-start;
+  padding-top: 25vh;
 }
 
 /* Keep page 2 and page 3 visible immediately when their tab is clicked */
@@ -109,7 +247,7 @@ section.page {
 }
 
 article{
-  max-width:24rem;
+  max-width:30rem;
   margin: 2%;
 }
 
@@ -141,7 +279,17 @@ article{
 #hamIcon{
   display:none;
   cursor: pointer;
+  color: var(--accent);
+  font-family: 'playfair', 'Times New Roman', Times, serif;
+  font-size: 1.1rem;
+  font-weight: bold;
+  padding: 0.5rem 0;
 } 
+
+/* Smooth slide transition for page content */
+main, #view, #stage {
+  transition: transform 0.35s cubic-bezier(0.25, 0.8, 0.25, 1), filter 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);;
+}
 
 #navbar.menuShow {
   display: flex; 
@@ -165,6 +313,7 @@ nav ul li{
 
 nav button{
   transform: scale(1.2);
+  font-family: 'playfair', 'Times New Roman', Times, serif;
   font-size: 18px;
   font-weight: bold;
   width: 100%;          
@@ -203,6 +352,7 @@ body.projectDetailBody nav {
   text-decoration: none;
   font-weight: bold;
   font-size: 1rem;
+  white-space: nowrap;
 }
 
 #projectDetail .badge {
@@ -249,9 +399,72 @@ body.projectDetailBody nav {
   border-radius: 8px;
 }
 
+footer{
+  grid-row: 2;
+  grid-column: 1;
+  margin: 0;
+  height: fit-content;
+}
+
+
 /*RWD*/
 @media(max-width:700px){
-  section{justify-content:flex-end;padding-bottom:6rem}
-  section>*{text-shadow:0 0 8px var(--bg),0 0 8px var(--bg)}
-  #hamIcon{display:block;}
+  /* Remove 3D model*/
+  #view, #stage { display: none !important; }
+
+  /* Change text*/
+  .projectHeader h3{visibility: hidden; }
+
+  body {
+    display: block; /* Single column on mobile so content is centered */
+    overflow-x: hidden; /* Prevents horizontal scrollbar when content shifts right */
+  }
+
+  nav {
+    top: 1rem;
+    left: 1rem;
+    z-index: 1001;
+  }
+
+  #hamIcon {
+    display: block; /* Show hamburger button on mobile */
+  }
+
+  /* Hide menu off-screen to the left by default */
+  #navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 200px;
+    height: 100vh;
+    background: #361023; /* Slightly darker burgundy drawer */
+    border-right: 1px solid rgba(234, 207, 155, 0.15);
+    padding: 4.5rem 1.5rem 2rem;
+    margin: 0;
+    transform: translateX(-100%);
+    transition: transform 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+    z-index: -1; /* Sits neatly behind #hamIcon so "Close Menu" stays clickable */
+  }
+
+  /* Slide the menu drawer into view when open */
+  body.menuOpen #navbar {
+    display: flex;
+    transform: translateX(0);
+  }
+
+  /* Push page content, 3D apple canvas, and stage pill 200px to the right */
+  body.menuOpen main,
+  body.menuOpen #stage {
+    transform: translateX(200px);
+    filter: brightness(0.35);
+  }
+
+  section {
+    justify-content: flex-end;
+    padding-bottom: 6rem;
+  }
+
+  section > * {
+    text-shadow: 0 0 8px var(--bg), 0 0 8px var(--bg);
+  }
 }

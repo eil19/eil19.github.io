@@ -1,4 +1,4 @@
-// 1. Store all your project data in one place (keys match your <article id="..."> in index.html)
+// Store all project data in one place (keys matches <article id="..."> in index.html)
 const projects = {
   Robot: {
     tag: "C++ · OpenGL",

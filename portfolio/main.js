@@ -6,7 +6,34 @@ const label = document.getElementById('stage');
 const reduceMotion  = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let width, height;
 
-//page management system
+// SCROLL BAR
+const timelineNav = document.getElementById('timelineNav');
+const timelineList = document.getElementById('timelineList');
+const timelineFill = document.getElementById('timelineFill');
+const timelineThumb = document.getElementById('timelineThumb');
+const progressBar = document.getElementById('scrollProgress');
+
+// Build clickable timeline items automatically from your #page1 project cards
+const projectBlocks = document.querySelectorAll('#page1 > a.projectLink, #page1 > article');
+projectBlocks.forEach((block, index) => {
+  const titleEl = block.querySelector('h2');
+  const labelText = titleEl ? titleEl.textContent : `Project ${index + 1}`;
+
+  const li = document.createElement('li');
+  const btn = document.createElement('button');
+  btn.textContent = labelText;
+  btn.addEventListener('click', () => {
+    block.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+
+  li.appendChild(btn);
+  timelineList.appendChild(li);
+});
+
+const timelineButtons = timelineList.querySelectorAll('button');
+
+//PAGE MANAGEMENT
+
 //selects all pages
 var allpages = document.querySelectorAll(".page");
 const page1 = document.querySelector("#page1");
@@ -27,6 +54,8 @@ function show(pgno) {
   const isWorksPage = (pgno === 1);
   canvas.style.display = isWorksPage ? "block" : "none";
   label.style.display = isWorksPage ? "block" : "none";
+  timelineNav.style.display = isWorksPage ? "flex" : "none";
+  progressBar.style.display = isWorksPage ? "none" : "block";
 
   // Scroll back to the top when switching pages
   window.scrollTo(0, 0);
@@ -43,7 +72,14 @@ navContainer.addEventListener("click", function(event) {
       show(2);
   } else if (event.target.id === "page3btn") {
       show(3);
-  }  
+  }  else {
+    return;
+  }
+
+  // Close mobile menu after selecting a tab
+  document.body.classList.remove("menuOpen");
+  hamBtn.innerHTML = "☰";
+  
 });
 
 show(1);//show 1 by default
@@ -64,16 +100,20 @@ document.querySelector('#page1').addEventListener('click', function(event) {
 const hamBtn = document.querySelector("#hamIcon");
 //connect hamBtn click to toggleMenus function
 hamBtn.addEventListener("click", toggleMenus);
-//get the menuItem list
-const menuItemsList = document.querySelector("#navbar");
-/*toggle, just like light switch, off becomes on, on becomes off*/
+
 /*if menu is shown, hide it, if hidden, show it*/
 function toggleMenus() {
-  const isMenuShown = menuItemsList.classList.contains("menuShow");
-  hamBtn.innerHTML = isMenuShown ? "Open Menu" : "Close Menu";
-  menuItemsList.classList.toggle("menuShow");
+  const isOpen = document.body.classList.toggle("menuOpen");
+  hamBtn.textContent = isOpen ? "✕" : "☰";
 }
 
+// Optional: Close the mobile drawer if the user taps anywhere on the dimmed page content
+document.querySelector("main").addEventListener("click", function() {
+  if (document.body.classList.contains("menuOpen")) {
+    document.body.classList.remove("menuOpen");
+    hamBtn.innerHTML = "☰";
+  }
+});
 
 function resizeCanvas() {
   const pixelRatio = devicePixelRatio || 1;
@@ -285,7 +325,7 @@ function drawStemAndLeaf(rotatePoint, opacity) {
   ctx.stroke();
 
   // Draw green leaf
-  ctx.fillStyle = '#5fae4b';
+  ctx.fillStyle = '#509140';
   ctx.beginPath();
   ctx.moveTo(...toScreen([0.05, 1.05, 0]));
   ctx.quadraticCurveTo(...toScreen([0.4, 1.55, 0.2]), ...toScreen([0.9, 1.2, 0]));
@@ -295,7 +335,7 @@ function drawStemAndLeaf(rotatePoint, opacity) {
   ctx.globalAlpha = 1; // Reset transparency
 }
 
-const projectSelector = '#page1 > header, #page1 > article, #page1 > a.projectLink';
+const projectSelector = '#page1 > a.projectLink, #page1 > article';
 function getSectionProgress() {
   const blocks = document.querySelectorAll(projectSelector);
   if (blocks.length < 2) return 0;
@@ -320,7 +360,7 @@ const clayColor =[190, 190, 200];
 function getFaceColor(face, currentStage, spinAngle, textureAmount, shineAmount) {
   let normal;
 
-  // Stages 2 & 3: Faceted per-face normals
+  // Faceted per-face normals
   if (currentStage < 4) {
     const edge1 = subtract(face.corners[2], face.corners[0]);
     const edge2 = subtract(face.corners[3], face.corners[1]);
@@ -335,7 +375,7 @@ function getFaceColor(face, currentStage, spinAngle, textureAmount, shineAmount)
       normal = [-normal[0], -normal[1], -normal[2]];
     }
   } 
-  // Stages 4–8: Smooth analytical normals
+  // Smooth analytical normals
   else {
     const lon = face.midU * Math.PI * 2 + spinAngle;
     const lat = face.midV * Math.PI;
@@ -367,14 +407,34 @@ function getFaceColor(face, currentStage, spinAngle, textureAmount, shineAmount)
 
 function drawFrame(time) {
   // Skip rendering if the user is on the "About Me" or "Achievements" tab
-  if (canvas.style.display === 'none') {
+  if (canvas.style.display === 'none' || width <= 700) {
+    // Update horizontal top bar on Page 2 and Page 3
+    const maxScroll = document.documentElement.scrollHeight - height;
+    const scrollPercent = maxScroll > 0 ? clamp(scrollY / maxScroll) * 100 : 0;
+    progressBar.style.width = `${scrollPercent}%`;
+
     requestAnimationFrame(drawFrame);
     return;
   }
 
-  // 1. Calculate scroll progress (0.0 at top of page -> 8.0 at bottom)
+  // Calculate scroll progress (0.0 at top of page -> 8.0 at bottom)
   const sectionProgress = getSectionProgress();
+  const progressRatio = clamp(sectionProgress / (stageNames.length - 1));
+  const percent = progressRatio * 100;
 
+  timelineFill.style.height = `${percent}%`;
+  timelineThumb.style.top = `${percent}%`;
+
+  // Highlight the closest project label
+  if (timelineButtons.length > 0) {
+    const activeIndex = Math.min(
+      timelineButtons.length - 1,
+      Math.round(progressRatio * (timelineButtons.length - 1))
+    );
+    timelineButtons.forEach((btn, idx) => {
+      btn.classList.toggle('active', idx === activeIndex);
+    });
+  }
   // Determine current stage (0 to 7) and update the bottom-right text label
   const currentStage = Math.min(stageNames.length - 1, Math.round(sectionProgress));
   label.textContent = stageNames[currentStage];
@@ -386,7 +446,7 @@ function drawFrame(time) {
   const shadowAmount = fadeIn(7);
   const stemAmount = fadeIn(8);
 
-  // 2. Clear screen and draw the background floor grid
+  // Clear screen and draw the background floor grid
   ctx.clearRect(0, 0, width, height);
   ctx.lineWidth = 1;
   
@@ -396,7 +456,7 @@ function drawFrame(time) {
     gridCenter[0], gridCenter[1], Math.min(width, height) * 0.45
   );
   gridFade.addColorStop(0, 'rgba(68, 80, 107, 0.55)');
-  gridFade.addColorStop(1, 'rgba(29, 36, 51, 0)');
+  gridFade.addColorStop(1, 'rgba(71, 24, 47, 0)');
 
 ctx.lineWidth = 1;
 for (let i = -3; i <= 3; i++) {
@@ -404,7 +464,7 @@ for (let i = -3; i <= 3; i++) {
   drawPolygon([project3Dto2D([-3, -1.02, i]), project3Dto2D([3, -1.02, i])], null, gridFade);
 }
 
-  // 3. Spin the apple based on time and scroll position
+  // Spin the apple based on time and scroll position
   const spinAngle = (reduceMotion ? 0 : time / 3000) + sectionProgress * 0.5;
   const rotateY = ([x, y, z]) => [
     x * Math.cos(spinAngle) - z * Math.sin(spinAngle),
@@ -424,7 +484,7 @@ for (let i = -3; i <= 3; i++) {
   }));
 
 
-  // 4. Draw floor shadow (Stage 6+)
+  // Draw floor shadow (Stage 6+)
   if (shadowAmount > 0) {
     const shadowPoints = rotatedFaces.flatMap(face => face.corners).map(([x, y, z]) => {
       const distanceToFloor = (y + 1) / lightDirection[1];
@@ -437,13 +497,13 @@ for (let i = -3; i <= 3; i++) {
     drawPolygon(getOuterOutline(shadowPoints), `rgba(5, 8, 16, ${0.65 * shadowAmount})`);
   }
 
-  // 5. Sort faces from furthest to closest so front faces draw over back faces
+  // Sort faces from furthest to closest so front faces draw over back faces
   for (const face of rotatedFaces) {
     face.depth = face.corners.reduce((sum, p) => sum + (p[1] * Math.sin(0.45) + p[2] * Math.cos(0.45)), 0);
   }
   rotatedFaces.sort((a, b) => b.depth - a.depth);
 
-  // 6. Draw each face of the apple
+  // Draw each face of the apple
   for (const face of rotatedFaces) {
     const screenCorners = face.corners.map(project3Dto2D);
 
@@ -456,26 +516,26 @@ for (let i = -3; i <= 3; i++) {
     }
     if (windingArea > 0) continue;
 
-    // Stage 0: Draw yellow dots at each corner
+    // Draw yellow dots at each corner
     if (currentStage === 0) {
       ctx.fillStyle = '#ffc857';
       for (const [sx, sy] of screenCorners) {
         ctx.fillRect(sx - 2, sy - 2, 4, 4);
       }
     } 
-    // Stage 1: Draw hollow wireframe outlines
+    // Draw hollow wireframe outlines
     else if (currentStage === 1) {
       drawPolygon(screenCorners, '#1d2433', '#eef1f7');
     } 
 
-    // Stages 2–8: Draw shaded, textured, and glossy surface
+    // Draw shaded, textured, and glossy surface
     else {
       const finalColor = getFaceColor(face, currentStage, spinAngle, textureAmount, shineAmount);
       drawPolygon(screenCorners, finalColor, finalColor);
     }
   }
 
-  // 7. Draw the stem and leaf (Stage 7)
+  // Draw the stem and leaf
   if (stemAmount > 0) {
     drawStemAndLeaf(rotateY, stemAmount);
   }
@@ -488,5 +548,5 @@ requestAnimationFrame(drawFrame);
 const watcher = new IntersectionObserver(
   entries => entries.forEach(e => e.target.classList.toggle('seen', e.isIntersecting)),
   { threshold: 0.55 });
-document.querySelectorAll(projectSelector).forEach(el => watcher.observe(el));
+document.querySelectorAll('#page1 > header, #page1 > a.projectLink, #page1 > article').forEach(el => watcher.observe(el));
 
